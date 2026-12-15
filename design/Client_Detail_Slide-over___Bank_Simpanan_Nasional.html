@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billing Tracker 2026 — Bank Simpanan Nasional</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#005236",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#c7c4d7",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-container-high": "#222a3d",
+            "on-secondary-container": "#00311f",
+            "on-primary-container": "#0d0096",
+            "primary-container": "#8083ff",
+            "on-tertiary-container": "#3e2400",
+            "error": "#ffb4ab",
+            "on-tertiary": "#472a00",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#003824",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "surface-container": "#171f33",
+            "surface-container-lowest": "#060e20",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#4edea3",
+            "on-background": "#dae2fd",
+            "surface-container-low": "#131b2e",
+            "on-primary": "#1000a9",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "outline": "#908fa0",
+            "primary-fixed-dim": "#c0c1ff",
+            "inverse-on-surface": "#283044",
+            "surface": "#0b1326",
+            "primary": "#c0c1ff",
+            "on-surface": "#dae2fd",
+            "secondary-container": "#00a572",
+            "on-primary-fixed": "#07006c",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#ca8100",
+            "on-tertiary-fixed-variant": "#653e00",
+            "background": "#0b1326",
+            "surface-bright": "#31394d",
+            "outline-variant": "#464554",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-highest": "#2d3449",
+            "secondary-fixed-dim": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen overflow-hidden antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background: Billing Tracker 2026 Main Dashboard (Dimmed underneath) -->
+<div class="relative min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full border-b border-outline-variant dark:border-outline-variant bg-surface-container dark:bg-surface-container">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-on-surface">Billing Tracker 2026</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Folder BILLING SUMMARY (Drive)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg">
+<span>+ Tambah Rekod</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Content (Simulated underneath backdrop) -->
+<main class="max-w-7xl w-full mx-auto px-6 py-6 flex-1 space-y-6 opacity-50 pointer-events-none select-none">
+<!-- Month Tabs -->
+<div class="flex items-center gap-2 border-b border-outline-variant pb-3">
+<span class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg">Jan 2026</span>
+<span class="px-4 py-1.5 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Feb 2026</span>
+<span class="px-4 py-1.5 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Mac 2026</span>
+<span class="px-4 py-1.5 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Apr 2026</span>
+</div>
+<!-- KPI Strip -->
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Jumlah Pelaburan (Jan)</p>
+<p class="text-headline-md font-headline-md text-on-surface tabular-nums mt-2">RM 184,500</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Airtime / Media</p>
+<p class="text-headline-md font-headline-md text-on-surface tabular-nums mt-2">RM 142,000</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Kos Produksi</p>
+<p class="text-headline-md font-headline-md text-on-surface tabular-nums mt-2">RM 42,500</p>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Status Penghantaran</p>
+<p class="text-headline-md font-headline-md text-secondary tabular-nums mt-2">12 / 15 Dah Submit</p>
+</div>
+</div>
+<!-- Table Preview -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<span class="text-headline-sm font-headline-sm text-on-surface">Rekod Bil &amp; Kempen — Januari 2026</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="px-6 py-4 grid grid-cols-12 text-label-md font-label-md text-on-surface-variant bg-surface-container-low">
+<div class="col-span-4">Klien &amp; Kempen</div>
+<div class="col-span-2">Sales</div>
+<div class="col-span-2 text-right">Airtime (RM)</div>
+<div class="col-span-2 text-right">Produksi (RM)</div>
+<div class="col-span-2 text-right">Status</div>
+</div>
+<div class="px-6 py-4 grid grid-cols-12 items-center text-body-md font-body-md bg-surface-container-high">
+<div class="col-span-4 font-semibold text-on-surface">Bank Simpanan Nasional — BSN Open Day Putrajaya 2026</div>
+<div class="col-span-2 text-on-surface-variant">Azizi Jaafar</div>
+<div class="col-span-2 text-right tabular-nums">34,000</div>
+<div class="col-span-2 text-right tabular-nums">6,950</div>
+<div class="col-span-2 text-right"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-on-secondary-fixed text-secondary text-label-sm font-label-sm">Dah Submit</span></div>
+</div>
+<div class="px-6 py-4 grid grid-cols-12 items-center text-body-md font-body-md">
+<div class="col-span-4 text-on-surface">Perodua Sales Sdn Bhd — Kempen Tahun Baru</div>
+<div class="col-span-2 text-on-surface-variant">Ariff Syafik</div>
+<div class="col-span-2 text-right tabular-nums">55,000</div>
+<div class="col-span-2 text-right tabular-nums">12,400</div>
+<div class="col-span-2 text-right"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-on-secondary-fixed text-secondary text-label-sm font-label-sm">Dah Submit</span></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Dimmed Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/75 backdrop-blur-xs z-40 transition-opacity"></div>
+<!-- Right-side Slide-over Drawer (540px wide) -->
+<aside class="fixed top-0 right-0 bottom-0 w-[540px] bg-surface-container border-l border-outline-variant z-50 flex flex-col shadow-2xl">
+<!-- Drawer Header -->
+<div class="px-6 py-5 border-b border-outline-variant flex items-start justify-between gap-4 bg-surface-container">
+<div class="space-y-1">
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Bank Simpanan Nasional — Jan 2026</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Sales: Azizi Jaafar / Ariff Syafik • Vendor: MPA (Hot FM)</p>
+</div>
+<button aria-label="Tutup panel" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Compact Summary Strip -->
+<div class="px-6 py-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-3">
+<div class="grid grid-cols-3 gap-4 flex-1">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Total Investment</p>
+<p class="text-label-lg font-label-lg text-on-surface tabular-nums mt-0.5">RM 40,950</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Airtime/Media</p>
+<p class="text-label-lg font-label-lg text-on-surface tabular-nums mt-0.5">RM 34,000</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Production Cost</p>
+<p class="text-label-lg font-label-lg text-primary tabular-nums mt-0.5">RM 6,950</p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-outline-variant bg-surface-container text-label-md font-label-md text-on-surface hover:bg-surface-variant transition-colors duration-150 shrink-0" href="#">
+<span>Buka Fail Drive</span>
+<span class="text-primary">↗</span>
+</a>
+</div>
+<!-- Scrollable Drawer Body -->
+<div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+<!-- Campaign Breakdown Card -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden">
+<!-- Card Header -->
+<div class="px-5 py-4 border-b border-outline-variant space-y-1">
+<h2 class="text-label-lg font-label-lg text-on-surface">BSN Open Day Putrajaya 2026</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">Job No: B/OMN/2026/01/142 | Delivery: 27 Jan 2026</p>
+</div>
+<!-- Production Cost Line Items -->
+<div class="px-5 py-3 divide-y divide-outline-variant/60">
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Prod Cost Live Update</span>
+<span class="text-on-surface font-medium tabular-nums">RM 400</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Logistic Petrol/Tol</span>
+<span class="text-on-surface font-medium tabular-nums">RM 100</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Merchandise &amp; Prizes</span>
+<span class="text-on-surface font-medium tabular-nums">RM 2,000</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Talent Token - Fizi</span>
+<span class="text-on-surface font-medium tabular-nums">RM 2,500</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">CLR Klang Valley</span>
+<span class="text-on-surface font-medium tabular-nums">RM 100</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Script &amp; Production</span>
+<span class="text-on-surface font-medium tabular-nums">RM 1,250</span>
+</div>
+<div class="py-2.5 flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Talent Fee VO</span>
+<span class="text-on-surface font-medium tabular-nums">RM 600</span>
+</div>
+</div>
+<!-- Total Row -->
+<div class="px-5 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Jumlah Kos Produksi</span>
+<span class="text-label-lg font-label-lg text-on-surface tabular-nums">RM 6,950</span>
+</div>
+</div>
+<!-- Status Control Section -->
+<div class="bg-surface-container-high border border-outline-variant rounded-xl p-5 space-y-3">
+<div class="flex items-center justify-between gap-3">
+<div class="space-y-1">
+<p class="text-label-md font-label-md text-on-surface-variant">Status Penghantaran</p>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-secondary-fixed text-secondary text-label-sm font-label-sm" id="status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary" id="status-dot"></span>
+<span id="status-text">Dah Submit</span>
+</div>
+</div>
+<button class="px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container text-label-md font-label-md text-on-surface hover:bg-surface-variant transition-colors duration-150" id="toggle-status-btn" type="button">
+              Tukar ke Belum Submit
+            </button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+            Rekod dikemas kini selepas cetakan fizikal &amp; tandatangan selesai.
+          </p>
+</div>
+<!-- Direct Drive File Chip -->
+<div class="space-y-2">
+<p class="text-label-md font-label-md text-on-surface-variant">Dokumen Sokongan (Google Drive)</p>
+<a class="flex items-center gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface-container-high hover:bg-surface-variant transition-colors duration-150 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface group-hover:text-primary transition-colors duration-150 break-all leading-snug">
+              BILLING SUMMARY _ JUSTIFICATION BANK SIMPANAN NASIONAL PUTRAJAYA OPEN DAY RM6950 - SME.pdf ↗
+            </span>
+</a>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container flex items-center justify-between gap-4">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Dikemas kini: 28 Jan 2026</span>
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-high text-label-lg font-label-lg text-on-surface hover:bg-surface-variant transition-colors duration-150" type="button">
+          Kembali ke Ringkasan
+        </button>
+</div>
+</aside>
+</div>
+<script>
+    const toggleBtn = document.getElementById('toggle-status-btn');
+    const statusBadge = document.getElementById('status-badge');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    let isSubmitted = true;
+
+    toggleBtn.addEventListener('click', () => {
+      isSubmitted = !isSubmitted;
+      if (isSubmitted) {
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-secondary-fixed text-secondary text-label-sm font-label-sm';
+        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-secondary';
+        statusText.textContent = 'Dah Submit';
+        toggleBtn.textContent = 'Tukar ke Belum Submit';
+      } else {
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-tertiary-fixed text-tertiary text-label-sm font-label-sm';
+        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-tertiary';
+        statusText.textContent = 'Belum Submit';
+        toggleBtn.textContent = 'Tukar ke Dah Submit';
+      }
+    });
+  </script>
+</body></html>

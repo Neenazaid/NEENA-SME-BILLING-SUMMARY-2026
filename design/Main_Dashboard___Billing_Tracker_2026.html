@@ -1,0 +1,783 @@
+<!DOCTYPE html><html class="dark" lang="ms"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Billing Tracker 2026 — SME Direct Solutions • Media Prima Omnia</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#005236",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#c7c4d7",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-container-high": "#222a3d",
+            "on-secondary-container": "#00311f",
+            "on-primary-container": "#0d0096",
+            "primary-container": "#8083ff",
+            "on-tertiary-container": "#3e2400",
+            "error": "#ffb4ab",
+            "on-tertiary": "#472a00",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#003824",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "surface-container": "#171f33",
+            "surface-container-lowest": "#060e20",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#4edea3",
+            "on-background": "#dae2fd",
+            "surface-container-low": "#131b2e",
+            "on-primary": "#1000a9",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "outline": "#908fa0",
+            "primary-fixed-dim": "#c0c1ff",
+            "inverse-on-surface": "#283044",
+            "surface": "#0b1326",
+            "primary": "#c0c1ff",
+            "on-surface": "#dae2fd",
+            "secondary-container": "#00a572",
+            "on-primary-fixed": "#07006c",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#ca8100",
+            "on-tertiary-fixed-variant": "#653e00",
+            "background": "#0b1326",
+            "surface-bright": "#31394d",
+            "outline-variant": "#464554",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-highest": "#2d3449",
+            "secondary-fixed-dim": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-30 w-full border-b border-outline-variant dark:border-outline-variant bg-surface-container dark:bg-surface-container">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto gap-4">
+<div class="flex flex-col">
+<h1 class="text-headline-md font-headline-md text-on-surface dark:text-on-surface tracking-tight">Billing Tracker 2026</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-on-surface-variant">SME Direct Solutions • Media Prima Omnia</p>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#drive-summary">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+<span>Folder BILLING SUMMARY (Drive)</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-inverse-primary text-on-surface font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-150" id="addRecordBtn" type="button">
+<span>+ Tambah Rekod</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-6 py-6 space-y-6">
+<!-- Horizontal Segmented Month Selector Bar -->
+<section aria-label="Pemilih Bulan" class="w-full">
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 rounded-xl bg-surface-container border border-outline-variant" id="monthTabs">
+<button class="month-tab active px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg bg-inverse-primary text-on-surface whitespace-nowrap transition-colors duration-150" data-month="All 2026" type="button">All 2026</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Jan" type="button">Jan</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Feb" type="button">Feb</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Mac" type="button">Mac</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Apr" type="button">Apr</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Mei" type="button">Mei</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Jun" type="button">Jun</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Jul" type="button">Jul</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Ogos" type="button">Ogos</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Sep" type="button">Sep</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Okt" type="button">Okt</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Nov" type="button">Nov</button>
+<button class="month-tab px-3.5 py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-150" data-month="Dis" type="button">Dis</button>
+</div>
+</section>
+<!-- 3 KPI Summary Cards -->
+<section aria-label="Ringkasan KPI" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- KPI 1 -->
+<div class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Client Investment (2026)</span>
+<span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums">RM 2,262,950</div>
+</div>
+<!-- KPI 2 -->
+<div class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Production Cost</span>
+<span class="material-symbols-outlined text-[20px] text-primary">account_balance_wallet</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums">RM 2,228,950</div>
+</div>
+<!-- KPI 3 -->
+<div class="rounded-xl bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Status Billing</span>
+<span class="font-label-sm text-label-sm text-secondary">36.8% Selesai</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums">7 / 19 Dah Submit</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary to-inverse-primary" style="width: 36.84%;"></div>
+</div>
+</div>
+</section>
+<!-- Main Data Table Card -->
+<section aria-label="Senarai Klien SME" class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
+<!-- Card Header -->
+<div class="px-6 py-4 border-b border-outline-variant flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Senarai Klien SME &amp; Billing Summary — 2026</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant tabular-nums" id="recordCountBadge">19 Rekod</span>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="searchInput" placeholder="Cari klien, kempen atau vendor..." type="text">
+</div>
+<!-- Status Filter Dropdown -->
+<select aria-label="Tapis Status Billing" class="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="statusFilter">
+<option value="all">Semua Status</option>
+<option value="Dah Submit">Dah Submit</option>
+<option value="Belum Submit">Belum Submit</option>
+</select>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Nama Klien</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Kempen</th><th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Bulan</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Vendor &amp; Sales</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap">Total Investment (RM)</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right whitespace-nowrap">Production Cost (RM)</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Status Billing</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Fail Drive</th>
+<th class="py-3 px-3 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="billingTableBody">
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Bank Simpanan Nasional')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Bank Simpanan Nasional</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">BSN Open Day Putrajaya 2026 (Jan 2026)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">MPA • Azizi / Ariff</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 40,950</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 6,950</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-1" onclick="showToast('Membuka folder Drive untuk Bank Simpanan Nasional')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Malaysia Healthcare Travel Council (MHTC)')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Malaysia Healthcare Travel Council (MHTC)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Hello Doktor Tour X MHTC 2026</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 180,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 180,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-2" onclick="showToast('Membuka folder Drive untuk Malaysia Healthcare Travel Council (MHTC)')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Musolla Ar Raudhah')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Musolla Ar Raudhah</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Sembang Sahur 2026 &amp; Tanyalah Ustaz Ramadan</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">STMB • Nuralina / Ariff</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 145,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 145,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-3" onclick="showToast('Membuka folder Drive untuk Musolla Ar Raudhah')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Open University Malaysia')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Open University Malaysia</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Majalah 3 2026 X OUM (Ogos–Sep 2026)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • Illyani / Arif</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 71,500</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 71,500</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-4" onclick="showToast('Membuka folder Drive untuk Open University Malaysia')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Persatuan Kebajikan Mustaudail Ilmi')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Persatuan Kebajikan Mustaudail Ilmi</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Podcast Biar Tahu Jangan Keliru Eps 1 (Sep 2026)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Content Plus • Suhaily / Khairul</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 7,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 7,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-5" onclick="showToast('Membuka folder Drive untuk Persatuan Kebajikan Mustaudail Ilmi')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Olive Jardin')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Olive Jardin</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz 2026</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-6" onclick="showToast('Membuka folder Drive untuk Olive Jardin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Akademi Tahfiz Al Husna')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Akademi Tahfiz Al Husna</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz 2026</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-7" onclick="showToast('Membuka folder Drive untuk Akademi Tahfiz Al Husna')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Adabi')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Adabi</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Siaran Luar Jom Bekpes Bersama Adabi</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 131,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 131,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-8" onclick="showToast('Membuka folder Drive untuk Adabi')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: TNG eWallet')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">TNG eWallet</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Branded Capsule Talent Fee</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 5,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-9" onclick="showToast('Membuka folder Drive untuk TNG eWallet')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Masjid Kampung Semarang (Dengkil)')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Masjid Kampung Semarang (Dengkil)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz &amp; Jurnal Muslim Musim 2</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 452,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 452,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-10" onclick="showToast('Membuka folder Drive untuk Masjid Kampung Semarang (Dengkil)')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Masjid As Syakirin')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Masjid As Syakirin</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz &amp; Jurnal Muslim Musim 2</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 375,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 375,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-11" onclick="showToast('Membuka folder Drive untuk Masjid As Syakirin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Pertubuhan Akademi Al Bayan')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Pertubuhan Akademi Al Bayan</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Jurnal Muslim Musim 2 &amp; Tanyalah Ustaz Aidiladha</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 232,500</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 232,500</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-12" onclick="showToast('Membuka folder Drive untuk Pertubuhan Akademi Al Bayan')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Pertubuhan Kebajikan &amp; Dakwah Al Mutasabiqin')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Pertubuhan Kebajikan &amp; Dakwah Al Mutasabiqin</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Jurnal Muslim Musim 2</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 144,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 144,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-13" onclick="showToast('Membuka folder Drive untuk Pertubuhan Kebajikan &amp; Dakwah Al Mutasabiqin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Tahfiz Al Quran Perempuan Mujamma')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Tahfiz Al Quran Perempuan Mujamma</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Jurnal Muslim Musim 2</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 144,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 144,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-14" onclick="showToast('Membuka folder Drive untuk Tahfiz Al Quran Perempuan Mujamma')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Masjid Jamek Dun Kuala Linggi')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Masjid Jamek Dun Kuala Linggi</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 143,500</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 143,500</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-secondary-fixed text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dah Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-15" onclick="showToast('Membuka folder Drive untuk Masjid Jamek Dun Kuala Linggi')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Masjid Kariah Bandar Mutiara')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Masjid Kariah Bandar Mutiara</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 94,500</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 94,500</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-16" onclick="showToast('Membuka folder Drive untuk Masjid Kariah Bandar Mutiara')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Surau Desa Restu Sepang')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Surau Desa Restu Sepang</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 77,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 77,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-17" onclick="showToast('Membuka folder Drive untuk Surau Desa Restu Sepang')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: MSOSH')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">MSOSH</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Malaysia Hari Ini (MHI)</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">RM 10,000</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">RM 10,000</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-18" onclick="showToast('Membuka folder Drive untuk MSOSH')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: Masjid Al Junid Kampung Chin Chin')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">Masjid Al Junid Kampung Chin Chin</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">Tanyalah Ustaz</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">TVN • SME</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">TBD</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">TBD</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Belum Submit
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-19" onclick="showToast('Membuka folder Drive untuk Masjid Al Junid Kampung Chin Chin')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        </tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Lightweight Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-surface-container-highest border border-outline-variant text-on-surface font-body-sm text-body-sm" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+<span id="toastMessage"></span>
+</div>
+<script>
+    const billingRecords = [
+      { id: 1, client: "Bank Simpanan Nasional", campaign: "BSN Open Day Putrajaya 2026 (Jan 2026)", vendor: "MPA • Azizi / Ariff", investment: "RM 40,950", cost: "RM 6,950", status: "Dah Submit", month: "Jan" },
+      { id: 2, client: "Malaysia Healthcare Travel Council (MHTC)", campaign: "Hello Doktor Tour X MHTC 2026", vendor: "SME", investment: "RM 180,000", cost: "RM 180,000", status: "Belum Submit", month: "All 2026" },
+      { id: 3, client: "Musolla Ar Raudhah", campaign: "Sembang Sahur 2026 & Tanyalah Ustaz Ramadan", vendor: "STMB • Nuralina / Ariff", investment: "RM 145,000", cost: "RM 145,000", status: "Dah Submit", month: "Mac" },
+      { id: 4, client: "Open University Malaysia", campaign: "Majalah 3 2026 X OUM (Ogos–Sep 2026)", vendor: "TVN • Illyani / Arif", investment: "RM 71,500", cost: "RM 71,500", status: "Belum Submit", month: "Ogos" },
+      { id: 5, client: "Persatuan Kebajikan Mustaudail Ilmi", campaign: "Podcast Biar Tahu Jangan Keliru Eps 1 (Sep 2026)", vendor: "Content Plus • Suhaily / Khairul", investment: "RM 7,000", cost: "RM 7,000", status: "Belum Submit", month: "Sep" },
+      { id: 6, client: "Olive Jardin", campaign: "Tanyalah Ustaz 2026", vendor: "TVN • SME", investment: "RM 5,000", cost: "RM 5,000", status: "Dah Submit", month: "All 2026" },
+      { id: 7, client: "Akademi Tahfiz Al Husna", campaign: "Tanyalah Ustaz 2026", vendor: "TVN • SME", investment: "RM 5,000", cost: "RM 5,000", status: "Belum Submit", month: "All 2026" },
+      { id: 8, client: "Adabi", campaign: "Siaran Luar Jom Bekpes Bersama Adabi", vendor: "SME", investment: "RM 131,000", cost: "RM 131,000", status: "Dah Submit", month: "All 2026" },
+      { id: 9, client: "TNG eWallet", campaign: "Branded Capsule Talent Fee", vendor: "SME", investment: "RM 5,000", cost: "RM 5,000", status: "Dah Submit", month: "All 2026" },
+      { id: 10, client: "Masjid Kampung Semarang (Dengkil)", campaign: "Tanyalah Ustaz & Jurnal Muslim Musim 2", vendor: "TVN • SME", investment: "RM 452,000", cost: "RM 452,000", status: "Belum Submit", month: "All 2026" },
+      { id: 11, client: "Masjid As Syakirin", campaign: "Tanyalah Ustaz & Jurnal Muslim Musim 2", vendor: "TVN • SME", investment: "RM 375,000", cost: "RM 375,000", status: "Dah Submit", month: "All 2026" },
+      { id: 12, client: "Pertubuhan Akademi Al Bayan", campaign: "Jurnal Muslim Musim 2 & Tanyalah Ustaz Aidiladha", vendor: "TVN • SME", investment: "RM 232,500", cost: "RM 232,500", status: "Belum Submit", month: "Jun" },
+      { id: 13, client: "Pertubuhan Kebajikan & Dakwah Al Mutasabiqin", campaign: "Jurnal Muslim Musim 2", vendor: "TVN • SME", investment: "RM 144,000", cost: "RM 144,000", status: "Belum Submit", month: "All 2026" },
+      { id: 14, client: "Tahfiz Al Quran Perempuan Mujamma", campaign: "Jurnal Muslim Musim 2", vendor: "TVN • SME", investment: "RM 144,000", cost: "RM 144,000", status: "Belum Submit", month: "All 2026" },
+      { id: 15, client: "Masjid Jamek Dun Kuala Linggi", campaign: "Tanyalah Ustaz", vendor: "TVN • SME", investment: "RM 143,500", cost: "RM 143,500", status: "Dah Submit", month: "All 2026" },
+      { id: 16, client: "Masjid Kariah Bandar Mutiara", campaign: "Tanyalah Ustaz", vendor: "TVN • SME", investment: "RM 94,500", cost: "RM 94,500", status: "Belum Submit", month: "All 2026" },
+      { id: 17, client: "Surau Desa Restu Sepang", campaign: "Tanyalah Ustaz", vendor: "TVN • SME", investment: "RM 77,000", cost: "RM 77,000", status: "Belum Submit", month: "All 2026" },
+      { id: 18, client: "MSOSH", campaign: "Malaysia Hari Ini (MHI)", vendor: "TVN • SME", investment: "RM 10,000", cost: "RM 10,000", status: "Belum Submit", month: "All 2026" },
+      { id: 19, client: "Masjid Al Junid Kampung Chin Chin", campaign: "Tanyalah Ustaz", vendor: "TVN • SME", investment: "TBD", cost: "TBD", status: "Belum Submit", month: "All 2026" }
+    ];
+
+    const tbody = document.getElementById('billingTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const recordCountBadge = document.getElementById('recordCountBadge');
+    const monthTabs = document.querySelectorAll('.month-tab');
+
+    let activeMonth = 'All 2026';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+
+      const filtered = billingRecords.filter(item => {
+        const matchesQuery =
+          item.client.toLowerCase().includes(query) ||
+          item.campaign.toLowerCase().includes(query) ||
+          item.vendor.toLowerCase().includes(query);
+        const matchesStatus = status === 'all' || item.status === status;
+        const matchesMonth = activeMonth === 'All 2026' || item.month === activeMonth;
+        return matchesQuery && matchesStatus && matchesMonth;
+      });
+
+      recordCountBadge.textContent = `${filtered.length} Rekod`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 px-4 text-center font-body-md text-body-md text-on-surface-variant">
+              Tiada rekod ditemui untuk tapisan semasa.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isSubmitted = item.status === 'Dah Submit';
+        const badgeClasses = isSubmitted
+          ? 'bg-on-secondary-fixed text-secondary'
+          : 'bg-on-tertiary-fixed text-tertiary';
+        const dotClasses = isSubmitted ? 'bg-secondary' : 'bg-tertiary';
+
+        return `
+          <tr class="hover:bg-surface-variant/40 transition-colors duration-150 cursor-pointer group" onclick="showToast('Membuka butiran bil: ${item.client.replace(/'/g, "\\'")}')">
+            <td class="py-3 px-4 font-label-lg text-label-lg text-on-surface">${item.client}</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant">${item.campaign}</td>
+            <td class="py-3 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">${item.vendor}</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums whitespace-nowrap">${item.investment}</td>
+            <td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums whitespace-nowrap">${item.cost}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm ${badgeClasses}">
+                <span class="w-1.5 h-1.5 rounded-full ${dotClasses}"></span>
+                ${item.status}
+              </span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap" onclick="event.stopPropagation()">
+              <a href="#drive-${item.id}" onclick="showToast('Membuka folder Drive untuk ${item.client.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150">
+                <span>Buka Drive ↗</span>
+              </a>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-on-surface transition-colors duration-150">chevron_right</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    monthTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        monthTabs.forEach(t => {
+          t.classList.remove('bg-inverse-primary', 'text-on-surface');
+          t.classList.add('text-on-surface-variant', 'hover:bg-surface-variant', 'hover:text-on-surface');
+        });
+        tab.classList.add('bg-inverse-primary', 'text-on-surface');
+        tab.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant', 'hover:text-on-surface');
+        activeMonth = tab.dataset.month;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener('input', renderTable);
+    statusFilter.addEventListener('change', renderTable);
+    document.getElementById('addRecordBtn').addEventListener('click', () => {
+      showToast('Borang "+ Tambah Rekod" sedia untuk input baharu.');
+    });
+
+    renderTable();
+  </script>
+
+
+</body></html>

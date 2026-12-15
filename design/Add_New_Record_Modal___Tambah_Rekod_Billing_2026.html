@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billing Tracker 2026 — Tambah Rekod</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#005236",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#c7c4d7",
+            "error-container": "#93000a",
+            "on-error": "#690005",
+            "surface-container-high": "#222a3d",
+            "on-secondary-container": "#00311f",
+            "on-primary-container": "#0d0096",
+            "primary-container": "#8083ff",
+            "on-tertiary-container": "#3e2400",
+            "error": "#ffb4ab",
+            "on-tertiary": "#472a00",
+            "primary-fixed": "#e1e0ff",
+            "on-secondary": "#003824",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "surface-container": "#171f33",
+            "surface-container-lowest": "#060e20",
+            "inverse-primary": "#494bd6",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#4edea3",
+            "on-background": "#dae2fd",
+            "surface-container-low": "#131b2e",
+            "on-primary": "#1000a9",
+            "surface-tint": "#c0c1ff",
+            "inverse-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "outline": "#908fa0",
+            "primary-fixed-dim": "#c0c1ff",
+            "inverse-on-surface": "#283044",
+            "surface": "#0b1326",
+            "primary": "#c0c1ff",
+            "on-surface": "#dae2fd",
+            "secondary-container": "#00a572",
+            "on-primary-fixed": "#07006c",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#ca8100",
+            "on-tertiary-fixed-variant": "#653e00",
+            "background": "#0b1326",
+            "surface-bright": "#31394d",
+            "outline-variant": "#464554",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-highest": "#2d3449",
+            "secondary-fixed-dim": "#4edea3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen relative overflow-hidden">
+<!-- Background Dashboard (Dimmed Underneath) -->
+<div class="min-h-screen flex flex-col select-none pointer-events-none opacity-45 blur-[1.5px] transition-all duration-200">
+<!-- TopNavBar -->
+<header class="border-b border-outline-variant dark:border-outline-variant bg-surface-container dark:bg-surface-container w-full">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface dark:text-on-surface">Billing Tracker 2026</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-variant transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Folder BILLING SUMMARY (Drive)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg" type="button">
+<span>+ Tambah Rekod</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 space-y-6">
+<!-- Month Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-outline-variant">
+<span class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg">Jan 2026</span>
+<span class="px-4 py-2 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Feb 2026</span>
+<span class="px-4 py-2 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Mac 2026</span>
+<span class="px-4 py-2 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Apr 2026</span>
+<span class="px-4 py-2 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Mei 2026</span>
+<span class="px-4 py-2 rounded-lg text-on-surface-variant text-label-lg font-label-lg">Jun 2026</span>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-12 gap-4">
+<div class="col-span-3 bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Total Investment (Jan 2026)</p>
+<p class="text-headline-lg font-headline-lg text-on-surface tabular-nums mt-2">RM 482,500.00</p>
+</div>
+<div class="col-span-3 bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Total Production Cost</p>
+<p class="text-headline-lg font-headline-lg text-on-surface tabular-nums mt-2">RM 114,200.00</p>
+</div>
+<div class="col-span-3 bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Dah Submit</p>
+<p class="text-headline-lg font-headline-lg text-secondary tabular-nums mt-2">14 Rekod</p>
+</div>
+<div class="col-span-3 bg-surface-container border border-outline-variant rounded-xl p-6">
+<p class="text-label-md font-label-md text-on-surface-variant">Belum Submit</p>
+<p class="text-headline-lg font-headline-lg text-tertiary tabular-nums mt-2">4 Rekod</p>
+</div>
+</div>
+<!-- Financial Data Table -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low text-label-md font-label-md text-on-surface-variant">
+<th class="py-3 px-4">Klien</th>
+<th class="py-3 px-4">Nama Kempen</th>
+<th class="py-3 px-4">Vendor</th>
+<th class="py-3 px-4">Sales In Charge</th>
+<th class="py-3 px-4 text-right">Total Investment (RM)</th>
+<th class="py-3 px-4 text-right">Production Cost (RM)</th>
+<th class="py-3 px-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-sm font-body-sm">
+<tr>
+<td class="py-3 px-4 font-label-lg text-on-surface">Adabi</td>
+<td class="py-3 px-4 text-on-surface-variant">Siaran Luar Jom Bekpes Bersama Adabi</td>
+<td class="py-3 px-4 text-on-surface-variant">TVN</td>
+<td class="py-3 px-4 text-on-surface-variant">Azizi</td>
+<td class="py-3 px-4 text-right tabular-nums text-on-surface">125,000.00</td>
+<td class="py-3 px-4 text-right tabular-nums text-on-surface">32,000.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-on-secondary-container text-secondary text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Dah Submit
+                </span>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-label-lg text-on-surface">TNG eWallet</td>
+<td class="py-3 px-4 text-on-surface-variant">Kempen Cashless Raya 2026</td>
+<td class="py-3 px-4 text-on-surface-variant">MPA</td>
+<td class="py-3 px-4 text-on-surface-variant">Ariff</td>
+<td class="py-3 px-4 text-right tabular-nums text-on-surface">98,500.00</td>
+<td class="py-3 px-4 text-right tabular-nums text-on-surface">24,500.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-on-tertiary-container text-tertiary text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Belum Submit
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+<!-- Dimmed Backdrop + Centered Modal Dialog -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-6" role="dialog">
+<div class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-xl shadow-2xl overflow-hidden">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-6 py-5 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">post_add</span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="modal-title">Tambah Rekod Billing 2026</h2>
+</div>
+<button aria-label="Tutup modal" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Form Body -->
+<form class="p-6 space-y-5" id="add-record-form">
+<!-- Dropdown: Bulan -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="bulan">Bulan</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="bulan" name="bulan">
+<option selected="" value="Jan 2026">Jan 2026</option>
+<option value="Feb 2026">Feb 2026</option>
+<option value="Mac 2026">Mac 2026</option>
+<option value="Apr 2026">Apr 2026</option>
+<option value="Mei 2026">Mei 2026</option>
+<option value="Jun 2026">Jun 2026</option>
+<option value="Jul 2026">Jul 2026</option>
+<option value="Ogos 2026">Ogos 2026</option>
+<option value="Sep 2026">Sep 2026</option>
+<option value="Okt 2026">Okt 2026</option>
+<option value="Nov 2026">Nov 2026</option>
+<option value="Dis 2026">Dis 2026</option>
+</select>
+</div>
+</div>
+<!-- Text Input: Nama Klien -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="nama-klien">Nama Klien</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="nama-klien" name="nama_klien" placeholder="Contoh: Adabi / TNG eWallet" type="text"/>
+</div>
+<!-- Text Input: Nama Kempen -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="nama-kempen">Nama Kempen</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="nama-kempen" name="nama_kempen" placeholder="Contoh: Siaran Luar Jom Bekpes Bersama Adabi" type="text"/>
+</div>
+<!-- Two-Column Inputs: Vendor & Sales In Charge -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="vendor">Vendor</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="vendor" name="vendor" placeholder="TVN / MPA / Content Plus / RMG" type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="sales-in-charge">Sales In Charge</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="sales-in-charge" name="sales_in_charge" placeholder="Azizi / Ariff" type="text"/>
+</div>
+</div>
+<!-- Two-Column Currency Inputs: Total Investment (RM) & Production Cost (RM) -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="total-investment">Total Investment (RM)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-label-md font-label-md text-outline pointer-events-none">RM</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-11 pr-3.5 py-2.5 text-body-md font-body-md text-on-surface tabular-nums placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="total-investment" min="0" name="total_investment" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="production-cost">Production Cost (RM)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-label-md font-label-md text-outline pointer-events-none">RM</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-11 pr-3.5 py-2.5 text-body-md font-body-md text-on-surface tabular-nums placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="production-cost" min="0" name="production_cost" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+</div>
+<!-- URL Input with Link Icon -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-1.5" for="drive-link">Link Fail Google Drive (Folder BILLING SUMMARY)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-on-surface-variant pointer-events-none">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-colors" id="drive-link" name="drive_link" placeholder="https://drive.google.com/file/d/..." type="url"/>
+</div>
+</div>
+<!-- Segmented Status Selector -->
+<div>
+<span class="block text-label-md font-label-md text-on-surface-variant mb-1.5">Status Penghantaran</span>
+<div aria-label="Status Penghantaran" class="grid grid-cols-2 gap-1.5 p-1 bg-surface-container-low border border-outline-variant rounded-lg" role="radiogroup">
+<button class="status-btn flex items-center justify-center gap-2 py-2 px-3 rounded-md text-label-lg font-label-lg bg-on-tertiary-container text-tertiary border border-tertiary/30 transition-all duration-150" data-status="belum" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Belum Submit</span>
+</button>
+<button class="status-btn flex items-center justify-center gap-2 py-2 px-3 rounded-md text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150" data-status="dah" type="button">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span>Dah Submit</span>
+</button>
+</div>
+<input id="status-value" name="status" type="hidden" value="Belum Submit"/>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors duration-150" id="cancel-btn" type="button">
+            Batal
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container text-label-lg font-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" type="submit">
+            Simpan Rekod
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    (function () {
+      const statusButtons = document.querySelectorAll('.status-btn');
+      const statusInput = document.getElementById('status-value');
+
+      statusButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const status = btn.getAttribute('data-status');
+          statusButtons.forEach((b) => {
+            b.className = 'status-btn flex items-center justify-center gap-2 py-2 px-3 rounded-md text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150';
+            b.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-outline';
+          });
+
+          if (status === 'belum') {
+            btn.className = 'status-btn flex items-center justify-center gap-2 py-2 px-3 rounded-md text-label-lg font-label-lg bg-on-tertiary-container text-tertiary border border-tertiary/30 transition-all duration-150';
+            btn.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-tertiary';
+            statusInput.value = 'Belum Submit';
+          } else {
+            btn.className = 'status-btn flex items-center justify-center gap-2 py-2 px-3 rounded-md text-label-lg font-label-lg bg-on-secondary-container text-secondary border border-secondary/30 transition-all duration-150';
+            btn.querySelector('span:first-child').className = 'w-2 h-2 rounded-full bg-secondary';
+            statusInput.value = 'Dah Submit';
+          }
+        });
+      });
+    })();
+  </script>
+</body></html>
