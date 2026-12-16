@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Clock,
   Download,
+  FolderSync,
   Plus,
   RotateCcw,
   Search,
@@ -26,7 +27,10 @@ interface BillingTableProps {
   selectedRecordId: string | null;
   onSelectRecord: (record: BillingRecord) => void;
   onOpenAddModal: () => void;
+  onOpenDriveModal?: () => void;
   onResetSampleData: () => void;
+  canSeedSample?: boolean;
+  isSeeding?: boolean;
 }
 
 type StatusFilter = 'all' | SubmissionStatus;
@@ -40,7 +44,10 @@ export function BillingTable({
   selectedRecordId,
   onSelectRecord,
   onOpenAddModal,
+  onOpenDriveModal,
   onResetSampleData,
+  canSeedSample = false,
+  isSeeding = false,
 }: BillingTableProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -220,7 +227,7 @@ export function BillingTable({
               ? 'Cuba tukar kata kunci carian, vendor, atau status penghantaran.'
               : 'Tambah rekod kempen baharu untuk mula menjejak kos airtime, produksi, dan dokumen Drive.'}
           </p>
-          <div className="pt-2 flex items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             {hasActiveFilters ? (
               <button
                 type="button"
@@ -230,14 +237,26 @@ export function BillingTable({
                 Padam Semua Penapis
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={onOpenAddModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Tambah Rekod</span>
-              </button>
+              <>
+                {onOpenDriveModal && (
+                  <button
+                    type="button"
+                    onClick={onOpenDriveModal}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    <FolderSync className="w-4 h-4" />
+                    <span>Segerak daripada Google Drive</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onOpenAddModal}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-high hover:bg-surface-variant text-on-surface text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Tambah Rekod</span>
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -398,39 +417,42 @@ export function BillingTable({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          {!confirmReset ? (
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1 text-outline hover:text-on-surface transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Pulihkan Data Contoh</span>
-            </button>
-          ) : (
-            <div className="flex items-center gap-2">
-              <span className="text-tertiary">Pulihkan rekod asal?</span>
+        {canSeedSample && (
+          <div className="flex items-center gap-2">
+            {!confirmReset ? (
               <button
                 type="button"
-                onClick={() => {
-                  onResetSampleData();
-                  setConfirmReset(false);
-                }}
-                className="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-semibold cursor-pointer"
+                onClick={() => setConfirmReset(true)}
+                className="inline-flex items-center gap-1 text-outline hover:text-on-surface transition-colors cursor-pointer"
               >
-                Ya, Pulihkan
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Muat Data Contoh</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="px-2 py-0.5 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface cursor-pointer"
-              >
-                Batal
-              </button>
-            </div>
-          )}
-        </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="text-tertiary">Muat 10 rekod contoh?</span>
+                <button
+                  type="button"
+                  disabled={isSeeding}
+                  onClick={() => {
+                    onResetSampleData();
+                    setConfirmReset(false);
+                  }}
+                  className="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-semibold cursor-pointer"
+                >
+                  Ya, Muat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(false)}
+                  className="px-2 py-0.5 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface cursor-pointer"
+                >
+                  Batal
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

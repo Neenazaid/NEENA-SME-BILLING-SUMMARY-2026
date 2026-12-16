@@ -1,0 +1,244 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidUserWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'masterFolderName',
+          'masterFolderUrl',
+          'seededSample',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'masterFolderName',
+          'masterFolderUrl',
+          'seededSample',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.masterFolderName is string
+        && data.masterFolderName.size() >= 1
+        && data.masterFolderName.size() <= 120
+        && data.masterFolderUrl is string
+        && data.masterFolderUrl.size() >= 1
+        && data.masterFolderUrl.size() <= 500
+        && data.seededSample is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProductionItem(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'label', 'amount'])
+        && item.keys().hasOnly(['id', 'label', 'amount'])
+        && item.id is string
+        && item.id.size() >= 1
+        && item.id.size() <= 80
+        && item.label is string
+        && item.label.size() >= 1
+        && item.label.size() <= 160
+        && item.amount is number
+        && item.amount >= 0;
+    }
+
+    function isValidBillingRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'monthKey',
+          'clientName',
+          'campaignName',
+          'salesExec',
+          'vendor',
+          'jobNo',
+          'deliveryDate',
+          'airtimeCost',
+          'productionItems',
+          'status',
+          'notes',
+          'driveFileName',
+          'driveFileUrl',
+          'updatedAtLabel',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'monthKey',
+          'clientName',
+          'campaignName',
+          'salesExec',
+          'vendor',
+          'jobNo',
+          'deliveryDate',
+          'airtimeCost',
+          'productionItems',
+          'status',
+          'notes',
+          'driveFileName',
+          'driveFileUrl',
+          'updatedAtLabel',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.monthKey is string
+        && data.monthKey in [
+          '2026-01', '2026-02', '2026-03', '2026-04',
+          '2026-05', '2026-06', '2026-07', '2026-08',
+          '2026-09', '2026-10', '2026-11', '2026-12'
+        ]
+        && data.clientName is string
+        && data.clientName.size() >= 1
+        && data.clientName.size() <= 160
+        && data.campaignName is string
+        && data.campaignName.size() >= 1
+        && data.campaignName.size() <= 200
+        && data.salesExec is string
+        && data.salesExec.size() >= 1
+        && data.salesExec.size() <= 120
+        && data.vendor is string
+        && data.vendor.size() >= 1
+        && data.vendor.size() <= 100
+        && data.jobNo is string
+        && data.jobNo.size() <= 64
+        && data.deliveryDate is string
+        && data.deliveryDate.size() <= 40
+        && data.airtimeCost is number
+        && data.airtimeCost >= 0
+        && data.productionItems is list
+        && data.productionItems.size() <= 20
+        && (data.productionItems.size() == 0 || isValidProductionItem(data.productionItems[0]))
+        && data.status is string
+        && data.status in ['submitted', 'pending']
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.driveFileName is string
+        && data.driveFileName.size() <= 250
+        && data.driveFileUrl is string
+        && data.driveFileUrl.size() <= 500
+        && data.updatedAtLabel is string
+        && data.updatedAtLabel.size() >= 1
+        && data.updatedAtLabel.size() <= 32
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId)
+        && isValidId(userId)
+        && (resource == null || existing().ownerId == request.auth.uid);
+
+      allow list: if isOwner(userId)
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && existing().ownerId == request.auth.uid
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['masterFolderName', 'masterFolderUrl', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['seededSample', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      match /records/{recordId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(recordId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+
+        allow list: if isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(recordId)
+          && isValidBillingRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(recordId)
+          && existing().ownerId == request.auth.uid
+          && isValidBillingRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt', 'updatedAtLabel'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt', 'updatedAtLabel'])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'monthKey',
+              'clientName',
+              'campaignName',
+              'salesExec',
+              'vendor',
+              'jobNo',
+              'deliveryDate',
+              'airtimeCost',
+              'productionItems',
+              'status',
+              'notes',
+              'driveFileName',
+              'driveFileUrl',
+              'updatedAt',
+              'updatedAtLabel'
+            ])
+          );
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(recordId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

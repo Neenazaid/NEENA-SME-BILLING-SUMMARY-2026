@@ -1,0 +1,100 @@
+/**
+ * Security Rules Specification Verification Tests (Dirty Dozen)
+ * Intended for @firebase/rules-unit-testing against Firestore Emulator.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '01. Unauthenticated read must fail with PERMISSION_DENIED',
+    auth: null,
+    op: 'get',
+    path: 'users/uid_alice/records/rec_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '02. Cross-tenant read must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_mallory', email_verified: true },
+    op: 'get',
+    path: 'users/uid_alice/records/rec_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '03. Unverified email write must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: false },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '04. Owner spoofing on create must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_bob' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '05. Shadow field injection (isAdmin) must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '06. Invalid document ID poisoning must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/bad$id!@#',
+    payload: { ownerId: 'uid_alice' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '07. Oversized clientName (>160 chars) must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice', clientName: 'A'.repeat(500) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '08. Unbounded productionItems (>20 items) must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice', productionItemsCount: 25 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '09. Invalid productionItems element type must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice', productionItems: ['not-a-map'] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Mutating immutable ownerId or createdAt must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'update',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_bob' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Forged createdAt not matching request.time must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_alice', email_verified: true },
+    op: 'create',
+    path: 'users/uid_alice/records/rec_1',
+    payload: { ownerId: 'uid_alice', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Cross-tenant list query must fail with PERMISSION_DENIED',
+    auth: { uid: 'uid_mallory', email_verified: true },
+    op: 'list',
+    path: 'users/uid_alice/records',
+    expected: 'PERMISSION_DENIED',
+  },
+];

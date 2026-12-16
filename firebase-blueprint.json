@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Stores per-user Billing Tracker 2026 workspace settings such as the master Google Drive folder link and sample seeding state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "masterFolderName": {
+          "type": "string",
+          "description": "Display label for the master Google Drive folder.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "masterFolderUrl": {
+          "type": "string",
+          "description": "URL of the master Google Drive folder.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "seededSample": {
+          "type": "boolean",
+          "description": "Whether initial 2026 sample records have been seeded for this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "masterFolderName",
+        "masterFolderUrl",
+        "seededSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillingRecord": {
+      "title": "BillingRecord",
+      "description": "A single 2026 media campaign billing record with airtime cost, bounded production cost breakdown, submission status, and Google Drive document reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the record owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Billing month key in YYYY-MM format for 2026.",
+          "enum": [
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "2026-04",
+            "2026-05",
+            "2026-06",
+            "2026-07",
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ]
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Client organization name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "campaignName": {
+          "type": "string",
+          "description": "Campaign title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "salesExec": {
+          "type": "string",
+          "description": "Sales executive(s) handling the campaign.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "vendor": {
+          "type": "string",
+          "description": "Station or media vendor name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "jobNo": {
+          "type": "string",
+          "description": "Internal campaign job number.",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "deliveryDate": {
+          "type": "string",
+          "description": "Campaign delivery date label.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "airtimeCost": {
+          "type": "number",
+          "description": "Airtime/media spend in MYR."
+        },
+        "productionItems": {
+          "type": "array",
+          "description": "Bounded list (max 20) of production cost line items ({ id, label, amount })."
+        },
+        "status": {
+          "type": "string",
+          "description": "Submission status.",
+          "enum": ["submitted", "pending"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional operational remarks.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "driveFileName": {
+          "type": "string",
+          "description": "Supporting PDF filename in Google Drive.",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "driveFileUrl": {
+          "type": "string",
+          "description": "Direct Google Drive file URL.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "updatedAtLabel": {
+          "type": "string",
+          "description": "Display date label in Malay.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the billing record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the billing record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthKey",
+        "clientName",
+        "campaignName",
+        "salesExec",
+        "vendor",
+        "jobNo",
+        "deliveryDate",
+        "airtimeCost",
+        "productionItems",
+        "status",
+        "notes",
+        "driveFileName",
+        "driveFileUrl",
+        "updatedAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserWorkspace"
+      },
+      "description": "Per-user workspace configuration (Drive folder URL and sample seed flag)."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/BillingRecord"
+      },
+      "description": "Billing records owned by the authenticated user."
+    }
+  }
+}
